@@ -6,8 +6,22 @@ export default function Register() {
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'developer' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const { register } = useAuth();
   const navigate = useNavigate();
+
+  const passwordStrength = (() => {
+    if (!form.password) return null;
+    let score = 0;
+    if (form.password.length >= 6) score++;
+    if (form.password.length >= 10) score++;
+    if (/[A-Z]/.test(form.password) && /[a-z]/.test(form.password)) score++;
+    if (/\d/.test(form.password)) score++;
+    if (/[^A-Za-z0-9]/.test(form.password)) score++;
+    if (score <= 1) return { label: 'Weak', level: 'weak', score: 1 };
+    if (score <= 3) return { label: 'Medium', level: 'medium', score: 2 };
+    return { label: 'Strong', level: 'strong', score: 3 };
+  })();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -42,7 +56,7 @@ export default function Register() {
       <div className="auth-card">
         <Link to="/" className="auth-back">← Back to home</Link>
         <div className="auth-logo">
-          <img src="/bug.svg" alt="BugTrack" />
+          <img src="/bug.png" alt="BugTrack" />
           <h1>Bug<em>Track</em></h1>
           <p>Track. Fix. Ship.</p>
         </div>
@@ -72,12 +86,37 @@ export default function Register() {
           </div>
           <div className="form-group">
             <label>Password</label>
-            <input
-              type="password"
-              placeholder="Min 6 characters"
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-            />
+            <div className="password-input">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Min 6 characters"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setShowPassword((visible) => !visible)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
+            </div>
+            {passwordStrength && (
+              <div className="password-strength">
+                <div className="strength-bars" aria-label={`Password strength: ${passwordStrength.label}`}>
+                  {[1, 2, 3].map((bar) => (
+                    <span
+                      key={bar}
+                      className={bar <= passwordStrength.score ? `active ${passwordStrength.level}` : ''}
+                    />
+                  ))}
+                </div>
+                <span className={`strength-label ${passwordStrength.level}`}>
+                  {passwordStrength.label}
+                </span>
+              </div>
+            )}
           </div>
           <div className="form-group">
             <label>Your Role</label>

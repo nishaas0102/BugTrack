@@ -25,7 +25,7 @@ export default function Landing() {
       {/* Navbar */}
       <nav className="landing-nav">
         <div className="landing-logo">
-          <img src="/bug.svg" alt="BugTrack" />
+          <img src="/bug.png" alt="BugTrack" />
           <span>Bug<em>Track</em></span>
         </div>
         <div className="landing-nav-links">
@@ -149,7 +149,7 @@ export default function Landing() {
       {/* Footer */}
       <footer className="landing-footer">
         <div className="landing-logo">
-          <img src="/bug.svg" alt="BugTrack" />
+          <img src="/bug.png" alt="BugTrack" />
           <span>Bug<em>Track</em></span>
         </div>
         <p>Track. Fix. Ship. — A MERN stack bug tracking system.</p>

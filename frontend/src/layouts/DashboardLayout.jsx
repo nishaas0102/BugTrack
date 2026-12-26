@@ -21,7 +21,7 @@ export default function DashboardLayout() {
     <div className="app-layout">
       <aside className="sidebar">
         <div className="sidebar-logo">
-          <img src="/bug.svg" alt="BugTrack" className="logo-img" />
+          <img src="/bug.png" alt="BugTrack" className="logo-img" />
           <span className="logo-text">Bug<em>Track</em></span>
         </div>
 

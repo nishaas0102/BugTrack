@@ -58,8 +58,8 @@ export default function Dashboard() {
       </div>
 
       <div className="stats-grid">
-        <StatCard icon="📁" label="Total Projects" value={stats.totalProjects} color="#6366f1" />
-        <StatCard icon="🐛" label="Total Bugs" value={stats.totalBugs} color="#8b5cf6" />
+        <StatCard icon="📁" label="Total Projects" value={stats.totalProjects} color="#6f1d2f" />
+        <StatCard icon="🐛" label="Total Bugs" value={stats.totalBugs} color="#8a9270" />
         <StatCard icon="🔓" label="Open Bugs" value={stats.openBugs} color="#f59e0b" sub="Needs attention" />
         <StatCard icon="⚙️" label="In Progress" value={stats.inProgressBugs} color="#3b82f6" />
         <StatCard icon="✅" label="Resolved" value={stats.resolvedBugs} color="#10b981" />

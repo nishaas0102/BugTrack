@@ -56,11 +56,11 @@ export default function AdminPanel() {
 
       {stats && (
         <div className="stats-grid compact">
-          <div className="stat-card" style={{ '--accent': '#6366f1' }}>
+          <div className="stat-card" style={{ '--accent': '#6f1d2f' }}>
             <div className="stat-icon">📁</div>
             <div className="stat-info"><span className="stat-label">Projects</span><span className="stat-value">{stats.totalProjects}</span></div>
           </div>
-          <div className="stat-card" style={{ '--accent': '#8b5cf6' }}>
+          <div className="stat-card" style={{ '--accent': '#8a9270' }}>
             <div className="stat-icon">🐛</div>
             <div className="stat-info"><span className="stat-label">Total Bugs</span><span className="stat-value">{stats.totalBugs}</span></div>
           </div>
